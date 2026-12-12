@@ -114,6 +114,36 @@
             background: #0284C7;
             border-radius: 4px;
         }
+        /* Responsive Side-Drawer Mobile Menu Styles */
+        #mobileMenu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+        #mobileMenu.open {
+            transform: translateX(0);
+        }
+
+        /* Backdrop overlay when mobile menu is active */
+        #menuBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 15, 23, 0.75);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 90;
+        }
+        #menuBackdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
     </style>
 </head>
 <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
@@ -160,13 +190,34 @@
             </div>
         </div>
 
-        <!-- Mobile Navigation Menu Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden bg-[#1E293B] border-b border-sky-800/40 px-4 pt-2 pb-6 space-y-3 text-center">
-            <a href="index.html#divisions" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Core Divisions</a>
-            <a href="index.html#partnerships" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Strategic Partners</a>
-            <a href="index.html#impact" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Global Infrastructure</a>
-            <a href="Our teams.html" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Our Teams</a>
-            <a href="index.html#contact" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Initiate Contact</a>
+        <!-- Mobile Side-Drawer Navigation & Backdrop -->
+        <div id="menuBackdrop"></div>
+        <div id="mobileMenu" class="md:hidden bg-[#1E293B] border-r border-sky-800/40 px-6 py-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-sky-900/60">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg overflow-hidden border border-sky-400/30 p-0.5 bg-slate-900">
+                            <img src="my.jpeg" alt="Logo" class="w-full h-full object-cover rounded-md" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1e293b/38bdf8?text=JNR';">
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-wider">JANARAL</span>
+                    </div>
+                    <button id="mobileMenuClose" class="text-slate-400 hover:text-white p-2" aria-label="Close Menu">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-3 text-left font-medium">
+                    <a href="#divisions" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Core Divisions</a>
+                    <a href="#partnerships" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Strategic Partnerships</a>
+                    <a href="#impact" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Global Infrastructure</a>
+                    <a href="Our teams.html" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Our Teams</a>
+                    <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg text-sky-400 font-semibold hover:bg-sky-500/15 transition-colors">Initiate Contact</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-sky-900/60">
+                <a href="waitlist.html" class="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-blue-700 rounded-lg shadow-md hover:from-sky-500 hover:to-blue-600 transition-all">
+                    <i class="fa-solid fa-terminal mr-2 text-xs"></i> JAI System
+                </a>
+            </div>
         </div>
     </header>
 
@@ -240,7 +291,7 @@
                         <div class="space-y-1">
                             <span class="text-xs font-mono text-sky-400 uppercase tracking-widest">Global Executive Chief</span>
                             <h4 class="text-3xl sm:text-4xl font-extrabold text-white">S.A Muhammedjamiu</h4>
-                            <p class="text-sm font-semibold text-sky-300">Founder, Chief Executive Officer & Co-Founder of YEMOJ Eng. & Fab.</p>
+                            <p class="text-sm font-semibold text-sky-300">Founder, Chief Executive Officer & Co-Founder of YAMOJ Eng. & Fab.</p>
                         </div>
                         <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
                             Pioneering the alignment of artificial intelligence, clean energy grids, and deep bio-technological research, S.A Muhammedjamiu leads JANARAL Technologies in engineering sovereign industrial infrastructure designed to endure and scale globally across generations.
@@ -270,7 +321,7 @@
     
                         <div class="flex items-center space-x-4 mb-6">
                             <div class="w-20 h-20 rounded-xl overflow-hidden border border-sky-400/30 flex-shrink-0">
-                                <img src="images (12).jpeg" 
+                                <img src="Sunday.jpg" 
                                      alt="Chief Technology Officer" 
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                      onerror="this.onerror=null; this.src='https://placehold.co/300x300/1e293b/38bdf8?text=CTO';">
@@ -286,7 +337,7 @@
                         </p>
                     </div>
                     <div class="flex items-center justify-between pt-4 border-t border-sky-900/40 text-xs">
-                        <span class="text-slate-400">20+ Yrs Compute Architecture</span>
+                        <span class="text-slate-400">7+ Yrs Compute Architecture</span>
                         <div class="flex space-x-3 text-slate-400">
                             <a href="#" class="hover:text-sky-400"><i class="fa-brands fa-linkedin"></i></a>
                             <a href="#" class="hover:text-sky-400"><i class="fa-solid fa-envelope"></i></a>
@@ -302,14 +353,14 @@
 
                         <div class="flex items-center space-x-4 mb-6">
                             <div class="w-20 h-20 rounded-xl overflow-hidden border border-sky-400/30 flex-shrink-0">
-                                <img src="images (7).jpeg" 
+                                <img src="Ojo.jpg" 
                                      alt="Chief Operations Officer" 
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                      onerror="this.onerror=null; this.src='https://placehold.co/300x300/1e293b/38bdf8?text=COO';">
                             </div>
                             <div>
-                                <h4 class="text-xl font-bold text-white">Elena Rostova</h4>
-                                <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Chief Operations Officer</p>
+                                <h4 class="text-xl font-bold text-white">Eng. Y.M Ojo</h4>
+                                <p class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Chief Operations Officer and founder of YAMOJ Eng. & Fab.</p>
                                 <span class="text-[11px] text-slate-400">Global Infrastructure Deployment</span>
                             </div>
                         </div>
@@ -318,7 +369,7 @@
                         </p>
                     </div>
                     <div class="flex items-center justify-between pt-4 border-t border-sky-900/40 text-xs">
-                        <span class="text-slate-400">18+ Yrs Industrial Operations</span>
+                        <span class="text-slate-400">10+ Yrs Industrial Operations</span>
                         <div class="flex space-x-3 text-slate-400">
                             <a href="#" class="hover:text-sky-400"><i class="fa-brands fa-linkedin"></i></a>
                             <a href="#" class="hover:text-sky-400"><i class="fa-solid fa-envelope"></i></a>
@@ -583,7 +634,7 @@
                     
                     <!-- Contact Details -->
                     <div class="space-y-1.5 pt-2 text-xs text-slate-300 font-mono">
-                        <p class="flex items-center"><i class="fa-solid fa-phone text-sky-400 mr-2.5"></i> +234 800 123 4567</p>
+                        <p class="flex items-center"><i class="fa-solid fa-phone text-sky-400 mr-2.5"></i> +234 901 808 6338</p>
                         <p class="flex items-center"><i class="fa-solid fa-envelope text-sky-400 mr-2.5"></i> contact@janaral.com</p>
                         <p class="flex items-center"><i class="fa-solid fa-location-dot text-sky-400 mr-2.5"></i> Global Operations Command HQ</p>
                     </div>
@@ -635,6 +686,34 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Responsive Side-Drawer Menu Toggle Handler
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBackdrop = document.getElementById('menuBackdrop');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                if (mobileMenu && menuBackdrop) {
+                    mobileMenu.classList.toggle('open');
+                    menuBackdrop.classList.toggle('open');
+                }
+            }
+
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMenu);
+            }
+            if (mobileMenuClose) {
+                mobileMenuClose.addEventListener('click', toggleMenu);
+            }
+            if (menuBackdrop) {
+                menuBackdrop.addEventListener('click', toggleMenu);
+            }
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+        document.addEventListener('DOMContentLoaded', function() {
             // Mobile Navigation Toggle
             const mobileBtn = document.getElementById('mobileMenuBtn');
             const mobileMenu = document.getElementById('mobileMenu');
@@ -643,6 +722,8 @@
                     mobileMenu.classList.toggle('hidden');
                 });
             }
+            
+            });
 
             // JavaScript Dynamic Partnership Image & Synchronized Caption Cycler
             const container = document.getElementById('partner-slides-container');

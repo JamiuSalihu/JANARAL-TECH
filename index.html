@@ -118,10 +118,114 @@
         .fade-transition {
             transition: opacity 0.8s ease-in-out;
         }
+        /* Responsive Side-Drawer Mobile Menu Styles */
+        #mobileMenu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+        }
+        #mobileMenu.open {
+            transform: translateX(0);
+        }
+
+        /* Backdrop overlay when mobile menu is active */
+        #menuBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 15, 23, 0.75);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+            z-index: 90;
+        }
+        #menuBackdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
         /* Glowing accents */
         .glow-sky {
             text-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+        }
+        /* Popup Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 35px 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: scaleUp 0.3s ease-in-out;
+        }
+
+        .modal-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .modal-content p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        #modalCloseBtn {
+            background: linear-gradient(90deg, #38bdf8, #0284c7);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 800;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #modalCloseBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
         /* Custom scrollbar */
@@ -138,7 +242,15 @@
     </style>
 </head>
 <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
-
+<!-- Popup Modal Box (Hidden by default) -->
+<div id="contactModal" class="modal-overlay">
+    <div class="modal-content">
+        <div id="modalIcon" class="modal-icon">🛡️</div>
+        <h3 id="modalTitle" style="color: #38bdf8;">Dispatch Confirmed</h3>
+        <p id="modalMessage">Your secure message has been transmitted successfully.</p>
+        <button id="modalCloseBtn" onclick="closeModal()">Got it</button>
+    </div>
+</div>
     <!-- HEADER (#1E293B Deep Slate background) -->
     <header class="sticky top-0 z-50 bg-[#1E293B]/95 backdrop-blur-md border-b border-sky-900/40 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -180,16 +292,34 @@
             </div>
         </div>
 
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden bg-[#1E293B] border-b border-sky-800/40 px-4 pt-2 pb-6 space-y-3 text-center">
-            <a href="#divisions" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Core Divisions</a>
-            <a href="#partnerships" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Strategic Partnerships</a>
-            <a href="#impact" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Global Infrastructure</a>
-            <a href="Our teams.html" class="block py-2 text-slate-200 hover:text-sky-400 font-medium">Our Teams</a>
-            <a href="#contact" class="block py-2 text-sky-400 font-semibold">Initiate Contact</a>
-            <a href="waitlist.html" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-blue-700 rounded-lg shadow-md hover:from-sky-500 hover:to-blue-600 focus:ring-2 focus:ring-sky-400 transition-all duration-300 hover:shadow-sky-500/20">
-                <i class="fa-solid fa-terminal mr-2 text-xs"></i> JAI
-            </a>
+        <!-- Mobile Side-Drawer Navigation & Backdrop -->
+        <div id="menuBackdrop"></div>
+        <div id="mobileMenu" class="bg-[#1E293B] border-r border-sky-800/40 px-6 py-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-sky-900/60">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg overflow-hidden border border-sky-400/30 p-0.5 bg-slate-900">
+                            <img src="my.jpeg" alt="Logo" class="w-full h-full object-cover rounded-md" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1e293b/38bdf8?text=JNR';">
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-wider">JANARAL</span>
+                    </div>
+                    <button id="mobileMenuClose" class="text-slate-400 hover:text-white p-2" aria-label="Close Menu">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-3 text-left font-medium">
+                    <a href="#divisions" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Core Divisions</a>
+                    <a href="#partnerships" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Strategic Partnerships</a>
+                    <a href="#impact" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Global Infrastructure</a>
+                    <a href="Our teams.html" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-200 hover:bg-sky-500/10 hover:text-sky-400 transition-colors">Our Teams</a>
+                    <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg text-sky-400 font-semibold hover:bg-sky-500/15 transition-colors">Initiate Contact</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-sky-900/60">
+                <a href="waitlist.html" class="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-blue-700 rounded-lg shadow-md hover:from-sky-500 hover:to-blue-600 transition-all">
+                    <i class="fa-solid fa-terminal mr-2 text-xs"></i> JAI System
+                </a>
+            </div>
         </div>
     </header>
 
@@ -488,12 +618,12 @@
                                 <i class="fa-solid fa-industry text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-white">2. YEMOJ Eng. & Fab.</h3>
+                                <h3 class="text-2xl font-bold text-white">2. YAMOJ Eng. & Fab.</h3>
                                 <p class="text-xs text-sky-400 font-mono">HEAVY INDUSTRIAL & FABRICATION PARTNER</p>
                             </div>
                         </div>
                         <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-                            YEMOJ Engineering & Fabrication serves as JANARAL’s primary heavy hardware production backbone. Specializing in modular titanium alloy smelting, automated industrial robotic assemblies, and ruggedized housing for bio-compute units deployed in extreme environments.
+                            YAMOJ Engineering & Fabrication serves as JANARAL’s primary heavy hardware production backbone. Specializing in modular titanium alloy smelting, automated industrial robotic assemblies, and ruggedized housing for bio-compute units deployed in extreme environments.
                         </p>
                         <div class="flex flex-wrap gap-2 pt-2">
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">Heavy Smelting</span>
@@ -514,7 +644,7 @@
                                 <img src="African Innovation Labs images.jpg" class="w-full h-full object-cover" alt="Machining Precision">
                             </div>
                             <!-- Slide 3 -->
-                            <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Heavy industrial turbine fabrication at YEMOJ facility.">
+                            <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Heavy industrial turbine fabrication at YAMOJ facility.">
                                 <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Turbine Fabrication">
                             </div>
                         </div>
@@ -780,14 +910,14 @@
                     </div>
 
                     <!-- Submit Button -->
-                    <button type="submit" class="w-full py-4 text-base font-bold text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 rounded-xl hover:brightness-110 transition-all duration-300 shadow-lg shadow-sky-500/25 flex items-center justify-center space-x-2">
+                    <button type="submit" id="submitBtn" class="w-full py-4 text-base font-bold text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 rounded-xl hover:brightness-110 transition-all duration-300 shadow-lg shadow-sky-500/25 flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>Transmit Encrypted Dispatch</span>
                     </button>
                 </form>
 
-                <!-- Custom Modal Message Container (No Alert) -->
-                <div id="formNotification" class="hidden mt-6 p-4 rounded-xl border text-sm font-medium transition-all"></div>
+               <!-- Custom Modal Message Container (No Alert) -->
+                <!--<div id="formNotification" class="hidden mt-6 p-4 rounded-xl border text-sm font-medium transition-all"></div> -->
             </div>
         </div>
     </section>
@@ -847,18 +977,57 @@
     </footer>
 
     <script>
+        const modal = document.getElementById('contactModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalIcon = document.getElementById('modalIcon');
+
+        function showModal(title, message, isSuccess = true) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modalIcon.textContent = isSuccess ? '🛡️' : '⚠️';
+            modalTitle.style.color = isSuccess ? '#38bdf8' : '#FF6B6B';
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
         document.addEventListener('DOMContentLoaded', function() {
-            
-            // Mobile Menu Toggle logic
+            // Responsive Side-Drawer Menu Toggle Handler
             const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
             const mobileMenu = document.getElementById('mobileMenu');
-            if (mobileBtn && mobileMenu) {
-                mobileBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
+            const menuBackdrop = document.getElementById('menuBackdrop');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                if (mobileMenu && menuBackdrop) {
+                    mobileMenu.classList.toggle('open');
+                    menuBackdrop.classList.toggle('open');
+                }
             }
 
-            // Automated Partner Side-by-Side Image Box Slider Logic (2-3 cycling images with changing captions)
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMenu);
+            }
+            if (mobileMenuClose) {
+                mobileMenuClose.addEventListener('click', toggleMenu);
+            }
+            if (menuBackdrop) {
+                menuBackdrop.addEventListener('click', toggleMenu);
+            }
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+
+            // Partner Sliders
             const partnerSliders = [
                 { id: 'partner1-slider', captionId: 'partner1-caption' },
                 { id: 'partner2-slider', captionId: 'partner2-caption' },
@@ -870,76 +1039,65 @@
             partnerSliders.forEach((sliderObj, index) => {
                 const container = document.getElementById(sliderObj.id);
                 const captionEl = document.getElementById(sliderObj.captionId);
-
                 if (!container || !captionEl) return;
-
                 const slides = container.querySelectorAll('.partner-slide');
                 if (slides.length === 0) return;
-
                 let currentIndex = 0;
 
-                // Cycle images and caption every 3.5 seconds with staggered offset per partner card
                 setInterval(() => {
-                    // Hide current slide
                     slides[currentIndex].classList.remove('opacity-100');
                     slides[currentIndex].classList.add('opacity-0');
-
-                    // Next slide index
                     currentIndex = (currentIndex + 1) % slides.length;
-
-                    // Show new slide
                     slides[currentIndex].classList.remove('opacity-0');
                     slides[currentIndex].classList.add('opacity-100');
-
-                    // Smooth update caption
                     const newCaption = slides[currentIndex].getAttribute('data-caption');
-                    captionEl.style.opacity = 0;
-                    setTimeout(() => {
-                        captionEl.textContent = newCaption;
-                        captionEl.style.opacity = 1;
-                    }, 300);
-
-                }, 3800 + (index * 400)); // slightly staggered interval
+                    captionEl.textContent = newCaption;
+                }, 3800 + (index * 400));
             });
 
-            // Case-Sensitive Contact Form Handler
+            // Contact Form API submission
             const contactForm = document.getElementById('contactForm');
-            const notification = document.getElementById('formNotification');
+            const submitBtn = document.getElementById('submitBtn');
 
             if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
+                contactForm.addEventListener('submit', async function(e) {
                     e.preventDefault();
+                    submitBtn.textContent = "Transmitting...";
+                    submitBtn.disabled = true;
 
-                    const fullName = document.getElementById('fullName').value;
-                    const clearanceCode = document.getElementById('clearanceCode').value;
+                    const formData = {
+                        fullName: document.getElementById('fullName').value.trim(),
+                        clearanceCode: document.getElementById('clearanceCode').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        divisionSelect: document.getElementById('divisionSelect').value,
+                        message: document.getElementById('message').value.trim()
+                    };
 
-                    // Validation checks
-                    if (!fullName || !clearanceCode) {
-                        showNotification('Please fulfill all mandatory case-sensitive validation fields.', 'error');
-                        return;
+                    try {
+                        const response = await fetch('/api/contact', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(formData)
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            showModal('Dispatch Confirmed', result.message || 'Your secure message has been transmitted.', true);
+                            contactForm.reset();
+                        } else {
+                            showModal('Transmission Notice', result.error || 'Submission failed.', false);
+                        }
+                    } catch (error) {
+                        console.error('Network Error:', error);
+                        showModal('Connection Error', 'Unable to connect to the server. Please try again.', false);
+                    } finally {
+                        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Transmit Encrypted Dispatch</span>';
+                        submitBtn.disabled = false;
                     }
-
-                    // Success Simulation
-                    showNotification(`[SECURE DISPATCH CONFIRMED] Clearance Code ${clearanceCode} verified for Officer ${fullName}. Your request has been transmitted to JANARAL Command Systems.`, 'success');
-                    contactForm.reset();
                 });
-            }
-
-            function showNotification(msg, type) {
-                if (!notification) return;
-                notification.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500', 'text-emerald-300', 'bg-red-950/80', 'border-red-500', 'text-red-300');
-                
-                if (type === 'success') {
-                    notification.classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-300', 'block');
-                } else {
-                    notification.classList.add('bg-red-950/80', 'border-red-500', 'text-red-300', 'block');
-                }
-                
-                notification.textContent = msg;
-
-                // Scroll notification into view smoothly
-                notification.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         });
     </script>
 </body>
+</html>

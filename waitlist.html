@@ -49,7 +49,6 @@
             width: 100vw;
             height: 100vh;
             z-index: -1;
-            /* Uses the same background image and dark overlay style */
             background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('images (12).jpeg') center/cover no-repeat;
         }
 
@@ -90,7 +89,6 @@
             position: absolute;
         }
 
-        /* Fallback text if my.jpeg doesn't load */
         .logo-container::after {
             content: 'JANARAL';
             color: white;
@@ -147,7 +145,6 @@
             align-items: center;
         }
 
-        /* Left Side: Copy & Features */
         .waitlist-text h1 {
             font-size: 3.5em;
             font-weight: 900;
@@ -188,7 +185,6 @@
             font-size: 1.2em;
         }
 
-        /* Right Side: Form */
         .waitlist-form-box {
             background: var(--form-bg);
             padding: 45px;
@@ -250,16 +246,86 @@
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
         }
-        #status-message {
+
+        /* =========================================
+           4. POPUP MODAL STYLING
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 35px 30px;
+            border-radius: 16px;
             text-align: center;
-            margin-top: 20px;
-            font-weight: 700;
-            min-height: 24px;
-            font-size: 0.95em;
+            max-width: 400px;
+            width: 90%;
+            color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: scaleUp 0.3s ease-in-out;
+        }
+
+        .modal-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .modal-content p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        #modalCloseBtn {
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-dark));
+            color: var(--primary-bg);
+            border: none;
+            padding: 12px 24px;
+            font-weight: 800;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #modalCloseBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
         /* =========================================
-           4. LANDING PAGE FOOTER
+           5. FOOTER
            ========================================= */
         footer {
             background: var(--primary-bg);
@@ -271,7 +337,7 @@
         }
 
         /* =========================================
-           5. RESPONSIVE DESIGN
+           6. RESPONSIVE DESIGN
            ========================================= */
         @media (max-width: 992px) {
             .waitlist-container {
@@ -315,7 +381,17 @@
     <!-- Landing Page Background Image Match -->
     <div class="bg-slider"></div>
 
-    <!-- Exact Header format from Janaral company2.html -->
+    <!-- Popup Modal Box (Hidden by default) -->
+    <div id="waitlistModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalIcon" class="modal-icon">🚀</div>
+            <h3 id="modalTitle">Success!</h3>
+            <p id="modalMessage">Your spot is secured.</p>
+            <button id="modalCloseBtn" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <!-- Exact Header format -->
     <header>
         <a href="Janaral company2.html" class="logo-container">
             <img src="my.jpeg" alt="JANARAL Logo" onerror="this.style.opacity='0'">
@@ -367,27 +443,50 @@
                             <option value="other">Other (Global) 🌍</option>
                         </select>
                     </div>
-                    <button type="submit" class="submit-btn">Join the Waitlist</button>
-                    <div id="status-message"></div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Join the Waitlist</button>
                 </form>
             </div>
 
         </div>
     </main>
 
-    <!-- Exact Footer format from Janaral company2.html -->
+    <!-- Exact Footer format -->
     <footer>
         <p>© 2026 JANARAL Technologies | A SAM Holdings Company. All rights reserved.</p>
     </footer>
 
-    <!-- Form Logic (Same functioning logic you provided) -->
+    <!-- Form & Popup Script -->
     <script>
+        const modal = document.getElementById('waitlistModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalIcon = document.getElementById('modalIcon');
+
+        function showModal(title, message, isSuccess = true) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modalIcon.textContent = isSuccess ? '🎉' : '⚠️';
+            modalTitle.style.color = isSuccess ? '#FFD700' : '#FF6B6B';
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal if user clicks outside the box
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('waitlist-form');
             const nameInput = document.getElementById('name');
             const emailInput = document.getElementById('email');
             const countrySelect = document.getElementById('country');
-            const statusMessage = document.getElementById('status-message');
+            const submitBtn = document.getElementById('submitBtn');
     
             // Restore draft inputs
             if (localStorage.getItem('jai_draft_name')) nameInput.value = localStorage.getItem('jai_draft_name');
@@ -400,8 +499,8 @@
     
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                statusMessage.textContent = "Processing submission...";
-                statusMessage.style.color = "#38bdf8";
+                submitBtn.textContent = "Processing...";
+                submitBtn.disabled = true;
     
                 const formData = {
                     name: nameInput.value.trim(),
@@ -410,7 +509,6 @@
                 };
     
                 try {
-                    // Sends request to Vercel Serverless Function
                     const response = await fetch('/api/waitlist', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -420,8 +518,7 @@
                     const result = await response.json();
     
                     if (response.ok) {
-                        statusMessage.textContent = result.message;
-                        statusMessage.style.color = "#4ADE80"; // Green
+                        showModal('Success!', result.message || 'Your spot is secured.', true);
                         
                         // Clear drafts & form
                         localStorage.removeItem('jai_draft_name');
@@ -429,15 +526,17 @@
                         localStorage.removeItem('jai_draft_country');
                         form.reset();
                     } else {
-                        statusMessage.textContent = result.error || "Submission failed.";
-                        statusMessage.style.color = "#FF6B6B"; // Red
+                        showModal('Notice', result.error || 'Submission failed.', false);
                     }
                 } catch (error) {
                     console.error('Network Error:', error);
-                    statusMessage.textContent = "Connection error. Please try again.";
-                    statusMessage.style.color = "#FF6B6B";
+                    showModal('Connection Error', 'Unable to connect to the server. Please try again.', false);
+                } finally {
+                    submitBtn.textContent = "Join the Waitlist";
+                    submitBtn.disabled = false;
                 }
             });
         });
     </script>
 </body>
+</html>
