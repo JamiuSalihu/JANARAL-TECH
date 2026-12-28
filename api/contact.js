@@ -51,6 +51,9 @@ module.exports = async (req, res) => {
         });
 
         // Send Email notification safely with try/catch
+        let emailSent = false;
+        let emailErrorMessage = null;
+
         try {
             const transporter = nodemailer.createTransport({
                 service: 'gmail',
@@ -60,10 +63,12 @@ module.exports = async (req, res) => {
                 }
             });
 
+            await transporter.verify();
+
             await transporter.sendMail({
                 from: `"JANARAL Contact Bot" <${process.env.EMAIL_USER}>`,
                 to: process.env.RECIPIENT_EMAIL,
-                subject: `🛡️ New Strategic Contact: ${fullName} (${clearanceCode})`,
+                subject: `New Strategic Contact: ${fullName} (${clearanceCode})`,
                 html: `
                     <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #0f172a; color: #ffffff; border-radius: 8px;">
                         <h2 style="color: #38bdf8;">New Strategic Contact Dispatch</h2>
@@ -78,12 +83,22 @@ module.exports = async (req, res) => {
                     </div>
                 `
             });
+            emailSent = true;
         } catch (emailError) {
-            console.error('Failed to send contact notification email:', emailError);
+            emailErrorMessage = emailError.message;
+            console.error('Failed to send contact notification email:', {
+                message: emailError.message,
+                code: emailError.code,
+                response: emailError.response
+            });
         }
 
-        return res.status(200).json({ success: true, message: 'Secure dispatch successfully transmitted!' });
-
+        return res.status(200).json({
+            success: true,
+            emailSent,
+            ...(emailErrorMessage && { emailError: emailErrorMessage }),
+            message: 'Secure dispatch successfully transmitted!'
+        });
     } catch (error) {
         console.error('Database error:', error);
         return res.status(500).json({ error: 'Internal server error. Please try again later.' });
