@@ -114,10 +114,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* Crossfade transition for Partner Image Box */
-        .fade-transition {
-            transition: opacity 0.8s ease-in-out;
-        }
         /* Responsive Side-Drawer Mobile Menu Styles */
         #mobileMenu {
             position: fixed;
@@ -153,6 +149,7 @@
         .glow-sky {
             text-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
         }
+
         /* Popup Modal Styles */
         .modal-overlay {
             position: fixed;
@@ -242,15 +239,16 @@
     </style>
 </head>
 <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
-<!-- Popup Modal Box (Hidden by default) -->
-<div id="contactModal" class="modal-overlay">
-    <div class="modal-content">
-        <div id="modalIcon" class="modal-icon">🛡️</div>
-        <h3 id="modalTitle" style="color: #38bdf8;">Dispatch Confirmed</h3>
-        <p id="modalMessage">Your secure message has been transmitted successfully.</p>
-        <button id="modalCloseBtn" onclick="closeModal()">Got it</button>
+    <!-- Popup Modal Box (Hidden by default) -->
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalIcon" class="modal-icon">🛡️</div>
+            <h3 id="modalTitle" style="color: #38bdf8;">Dispatch Confirmed</h3>
+            <p id="modalMessage">Your secure message has been transmitted successfully.</p>
+            <button id="modalCloseBtn" type="button" onclick="closeModal()">Got it</button>
+        </div>
     </div>
-</div>
+
     <!-- HEADER (#1E293B Deep Slate background) -->
     <header class="sticky top-0 z-50 bg-[#1E293B]/95 backdrop-blur-md border-b border-sky-900/40 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -325,18 +323,14 @@
 
     <!-- HERO SECTION -->
     <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-24">
-        <!-- CSS Animated Full-Screen Slider Background -->
         <div class="hero-bg-slider"></div>
 
-        <!-- Hero Content Overlay -->
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <!-- Badge -->
             <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full sky-glass border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-widest mb-8">
                 <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
                 <span>Industrial Intelligence System v1.0</span>
             </div>
 
-            <!-- Primary Headline -->
             <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-6 leading-tight">
                 Architecting Next-Era <br class="hidden sm:inline" />
                 <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent glow-sky">
@@ -344,12 +338,10 @@
                 </span>
             </h1>
 
-            <!-- Professional Tagline (Updated requirement) -->
             <p class="text-lg sm:text-2xl font-light text-slate-200 max-w-3xl mx-auto mb-10 leading-relaxed border-l-2 sm:border-l-0 border-sky-400 pl-4 sm:pl-0">
                 Engineering Sustainable Intelligence & Global Industrial Infrastructure
             </p>
 
-            <!-- CTAs -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
                 <a href="#divisions" class="w-full sm:w-auto px-8 py-4 text-base font-bold rounded-xl text-white bg-sky-500 hover:bg-sky-400 transition-all duration-300 shadow-lg shadow-sky-500/25 flex items-center justify-center space-x-2">
                     <span>Explore Divisions</span>
@@ -361,8 +353,7 @@
                 </a>
             </div>
 
-            <!-- Operational Stats Row -->
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+            <div id="impact" class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
                 <div class="sky-glass p-4 rounded-xl text-center">
                     <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">99.999%</div>
                     <div class="text-xs text-slate-400 font-medium mt-1">Compute Uptime</div>
@@ -394,22 +385,18 @@
                 </p>
             </div>
 
-            <!-- Divisions Grid (6 Divisions) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
                 <!-- 1. JANARAL AI & Quantum -->
                 <div class="sky-glass p-6 rounded-2xl flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">🤖</span>
-                            <!--<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-01</span> -->
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL AI & Quantum</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Constructing ultra-scalable neural network clusters, sovereign LLM frameworks, and quantum algorithmic simulators for enterprise decision intelligence.
                         </p>
                     </div>
-                    <!-- Image Slider Track -->
                     <div class="slider-track-container border border-sky-500/20">
                         <div class="slider-track">
                             <img src="images (b).jpeg" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="AI Server">
@@ -425,18 +412,16 @@
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">⚡</span>
-                            <!-- <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-02</span> -->
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL Energy Systems</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Deploying modular nuclear fusion concepts, high-capacity utility battery grids, and zero-loss wireless power delivery networks.
                         </p>
                     </div>
-                    <!-- Image Slider Track -->
                     <div class="slider-track-container border border-sky-500/20">
                         <div class="slider-track">
                             <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Wind Turbines">
-                            <img src="Energy Systems images.jpg" class="w-1/3 h-full object-cover px-1 rounded-lg" alt="Solar Farm">
+                            <img src="Energy Systems images.jpg" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Solar Farm">
                             <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Power Lines">
                             <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Wind Turbines duplicate">
                         </div>
@@ -448,14 +433,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">🦾</span>
-                           <!-- <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-03</span> -->
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL Advanced Robotics</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Autonomous heavy machinery, bipedal humanoid workforce systems, and intelligent drone swarms for complex industrial logistics.
                         </p>
                     </div>
-                    <!-- Image Slider Track -->
                     <div class="slider-track-container border border-sky-500/20">
                         <div class="slider-track">
                             <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Robot Arm">
@@ -466,7 +449,7 @@
                     </div>
                 </div>
 
-                <!-- 4. JANARAL BioTech (NEWLY ADDED REQUIREMENT) -->
+                <!-- 4. JANARAL BioTech -->
                 <div class="sky-glass p-6 rounded-2xl flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300 border-2 border-sky-400/40 relative">
                     <span class="absolute -top-3 right-4 bg-sky-500 text-slate-950 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow-md">
                         Featured Division
@@ -474,14 +457,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">🧫</span>
-                           <!-- <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-04</span> -->
                         </div>
-                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">🧫 JANARAL BioTech</h4>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL BioTech</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Pioneering genomic compute, bio-computational modeling, advanced synthetic biology, and sustainable biomaterials for healthcare and agricultural resilience.
                         </p>
                     </div>
-                    <!-- Animated Image Slider Track (Identical format) -->
                     <div class="slider-track-container border border-sky-500/30">
                         <div class="slider-track">
                             <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Genomic Research">
@@ -497,14 +478,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">🎓</span>
-                            <!--<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-05</span> -->
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL Academy</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Cultivating engineering leaders, AI researchers, and bioscience pioneers through immersive computational fellowships and industrial innovation labs.
                         </p>
                     </div>
-                    <!-- Image Slider Track -->
                     <div class="slider-track-container border border-sky-500/20">
                         <div class="slider-track">
                             <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Lecture Hall">
@@ -520,14 +499,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-3xl">🚀</span>
-                            <!--<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-950/80 text-sky-300 border border-sky-800">DIV-06</span> -->
                         </div>
                         <h4 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">JANARAL Space & Smart Cities</h4>
                         <p class="text-slate-300 text-sm leading-relaxed mb-6">
                             Architecting orbital satellite arrays, autonomous urban transit grids, and smart megacity infrastructure optimized by digital twins.
                         </p>
                     </div>
-                    <!-- Image Slider Track -->
                     <div class="slider-track-container border border-sky-500/20">
                         <div class="slider-track">
                             <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=400&auto=format&fit=crop" class="w-1/4 h-full object-cover px-1 rounded-lg" alt="Rocket Launch">
@@ -537,13 +514,11 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-
-    <!-- STRATEGIC PARTNERSHIPS SECTION (VERTICAL LAYOUT WITH SIDE-BY-SIDE CYCLING CARDS) -->
+    <!-- STRATEGIC PARTNERSHIPS SECTION -->
     <section id="partnerships" class="py-24 relative bg-[#0F172A] border-t border-sky-900/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-20">
@@ -556,12 +531,9 @@
                 </p>
             </div>
 
-            <!-- Vertical Stack of 5 Partners -->
             <div class="space-y-12">
-
-                <!-- PARTNER 1: Global Tech Alliance -->
+                <!-- PARTNER 1 -->
                 <div class="sky-glass p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Details & Write-up -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex items-center space-x-3">
                             <div class="p-3 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-400/20">
@@ -581,24 +553,18 @@
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">Sovereign Data Grid</span>
                         </div>
                     </div>
-
-                    <!-- Right: Animated Image Box (2-3 Cycling Images + Changing Captions) -->
                     <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-900 h-64 sm:h-72 shadow-xl">
                         <div id="partner1-slider" class="w-full h-full relative">
-                            <!-- Slide 1 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-caption="Global High-Speed Optical Gateway node deployed in Tokyo hub.">
                                 <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Optical Network">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Hyperscale AI Supercomputing Cluster in Frankfurt.">
                                 <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Data Center">
                             </div>
-                            <!-- Slide 3 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Orbital Satellite Ground Command Station in Nevada.">
                                 <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Satellite Station">
                             </div>
                         </div>
-                        <!-- Cycling Caption Overlay -->
                         <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent">
                             <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider block mb-1">
                                 <i class="fa-solid fa-arrows-rotate animate-spin mr-1 text-[9px]"></i> Live Deployment
@@ -610,9 +576,8 @@
                     </div>
                 </div>
 
-                <!-- PARTNER 2: YEMOJ Eng. & Fab. -->
+                <!-- PARTNER 2 -->
                 <div class="sky-glass p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Details & Write-up -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex items-center space-x-3">
                             <div class="p-3 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-400/20">
@@ -632,19 +597,14 @@
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">Rugged Containment</span>
                         </div>
                     </div>
-
-                    <!-- Right: Animated Image Box -->
                     <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-900 h-64 sm:h-72 shadow-xl">
                         <div id="partner2-slider" class="w-full h-full relative">
-                            <!-- Slide 1 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-caption="Automated robotic laser-welding assembly line for chassis production.">
                                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Laser Welding">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Precision CNC machining of bio-reactor structural housings.">
                                 <img src="African Innovation Labs images.jpg" class="w-full h-full object-cover" alt="Machining Precision">
                             </div>
-                            <!-- Slide 3 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Heavy industrial turbine fabrication at YAMOJ facility.">
                                 <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Turbine Fabrication">
                             </div>
@@ -660,9 +620,8 @@
                     </div>
                 </div>
 
-                <!-- PARTNER 3: African Innovation Labs -->
+                <!-- PARTNER 3 -->
                 <div class="sky-glass p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Details & Write-up -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex items-center space-x-3">
                             <div class="p-3 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-400/20">
@@ -682,19 +641,14 @@
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">STEM Acceleration</span>
                         </div>
                     </div>
-
-                    <!-- Right: Animated Image Box -->
                     <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-900 h-64 sm:h-72 shadow-xl">
                         <div id="partner3-slider" class="w-full h-full relative">
-                            <!-- Slide 1 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-caption="Bio-genomic sequencing facility in Nairobi innovation quarter.">
                                 <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Genomic Lab">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Off-grid solar micro-grid powering rural agricultural sensors.">
                                 <img src="Advanced Robotics images.jpg" class="w-full h-full object-cover" alt="Solar Microgrid">
                             </div>
-                            <!-- Slide 3 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Next-generation computational fellowship program in Lagos.">
                                 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Fellowship Program">
                             </div>
@@ -710,9 +664,8 @@
                     </div>
                 </div>
 
-                <!-- PARTNER 4: Clean Energy Consortium -->
+                <!-- PARTNER 4 -->
                 <div class="sky-glass p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Details & Write-up -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex items-center space-x-3">
                             <div class="p-3 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-400/20">
@@ -732,19 +685,14 @@
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">Compact Tokamak Fusion</span>
                         </div>
                     </div>
-
-                    <!-- Right: Animated Image Box -->
                     <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-900 h-64 sm:h-72 shadow-xl">
                         <div id="partner4-slider" class="w-full h-full relative">
-                            <!-- Slide 1 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-caption="Concentrated solar power tower array delivering 500MW capacity.">
                                 <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Solar Tower">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Modular utility-scale lithium battery bank installation.">
                                 <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Battery Array">
                             </div>
-                            <!-- Slide 3 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Geothermal energy tap powering deep computing infrastructure.">
                                 <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Geothermal Facility">
                             </div>
@@ -760,9 +708,8 @@
                     </div>
                 </div>
 
-                <!-- PARTNER 5: Venture & Infrastructure Funds -->
+                <!-- PARTNER 5 -->
                 <div class="sky-glass p-6 sm:p-8 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left: Details & Write-up -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex items-center space-x-3">
                             <div class="p-3 bg-sky-500/10 rounded-xl text-sky-400 border border-sky-400/20">
@@ -782,19 +729,14 @@
                             <span class="px-3 py-1 text-xs rounded-md bg-slate-900 text-sky-300 border border-sky-800/60">Deep-Tech Scaling</span>
                         </div>
                     </div>
-
-                    <!-- Right: Animated Image Box -->
                     <div class="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-sky-400/30 bg-slate-900 h-64 sm:h-72 shadow-xl">
                         <div id="partner5-slider" class="w-full h-full relative">
-                            <!-- Slide 1 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-caption="Global financial technology control room in London.">
                                 <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Financial Tech">
                             </div>
-                            <!-- Slide 2 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Smart city infrastructure master plan site development.">
                                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Skyscraper Infrastructure">
                             </div>
-                            <!-- Slide 3 -->
                             <div class="partner-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-caption="Global investment syndicate summit in Zurich.">
                                 <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Investment Summit">
                             </div>
@@ -809,12 +751,11 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- INITIATE CONTACT / CASE-SENSITIVE FORM SECTION -->
+    <!-- INITIATE CONTACT SECTION -->
     <section id="contact" class="py-24 relative bg-slate-950 border-t border-sky-900/30">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="sky-glass p-8 sm:p-12 rounded-3xl border border-sky-400/30 shadow-2xl relative overflow-hidden">
@@ -828,10 +769,8 @@
                     </p>
                 </div>
 
-                <!-- Case-sensitive form -->
                 <form id="contactForm" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <!-- Full Name with Case-Sensitive Title Pattern (Capital first letter required) -->
                         <div>
                             <label for="fullName" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                                 Officer Name <span class="text-sky-400">(Capitalized Case)</span> *
@@ -847,7 +786,6 @@
                             <span class="text-[11px] text-slate-500 mt-1 block">Case-Sensitive: Capitalize first letters.</span>
                         </div>
 
-                        <!-- Organization Clearance Code with Strict Regex Case Pattern -->
                         <div>
                             <label for="clearanceCode" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                                 Clearance Tag <span class="text-sky-400">(Format: JNR-2026-XQ)</span> *
@@ -865,7 +803,6 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <!-- Work Email -->
                         <div>
                             <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                                 Institutional Email *
@@ -879,12 +816,11 @@
                                    class="w-full px-4 py-3 bg-slate-900/90 border border-sky-800/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm transition-all">
                         </div>
 
-                        <!-- Division Domain Interest -->
                         <div>
                             <label for="divisionSelect" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                                 Target Division Domain *
                             </label>
-                            <select id="divisionSelect" required class="w-full px-4 py-3 bg-slate-900 border border-sky-800/60 rounded-xl text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm">
+                            <select id="divisionSelect" name="divisionSelect" required class="w-full px-4 py-3 bg-slate-900 border border-sky-800/60 rounded-xl text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm">
                                 <option value="" disabled selected>Select Primary Interest Domain...</option>
                                 <option value="biotech">🧫 JANARAL BioTech</option>
                                 <option value="ai">🤖 JANARAL AI & Quantum</option>
@@ -896,7 +832,6 @@
                         </div>
                     </div>
 
-                    <!-- Transmission Message -->
                     <div>
                         <label for="message" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                             Proposal Brief / Transmission Details *
@@ -910,15 +845,11 @@
                                   class="w-full px-4 py-3 bg-slate-900/90 border border-sky-800/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 text-sm transition-all"></textarea>
                     </div>
 
-                    <!-- Submit Button -->
                     <button type="submit" id="submitBtn" class="w-full py-4 text-base font-bold text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-500 rounded-xl hover:brightness-110 transition-all duration-300 shadow-lg shadow-sky-500/25 flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>Transmit Encrypted Dispatch</span>
                     </button>
                 </form>
-
-               <!-- Custom Modal Message Container (No Alert) -->
-                <!--<div id="formNotification" class="hidden mt-6 p-4 rounded-xl border text-sm font-medium transition-all"></div> -->
             </div>
         </div>
     </section>
@@ -927,7 +858,6 @@
     <footer class="bg-[#1E293B] border-t border-sky-900/40 text-slate-400 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-                <!-- Brand Info -->
                 <div class="md:col-span-2 space-y-4">
                     <div class="flex items-center space-x-3">
                         <div class="w-10 h-10 rounded-lg overflow-hidden border border-sky-400/30 p-0.5 bg-slate-900">
@@ -943,7 +873,6 @@
                     </p>
                 </div>
 
-                <!-- Navigation Quick Links -->
                 <div>
                     <h4 class="text-xs font-bold text-sky-400 uppercase tracking-widest mb-4">Core Ecosystem</h4>
                     <ul class="space-y-2 text-sm">
@@ -954,7 +883,6 @@
                     </ul>
                 </div>
 
-                <!-- Legal & Governance -->
                 <div>
                     <h4 class="text-xs font-bold text-sky-400 uppercase tracking-widest mb-4">Governance</h4>
                     <ul class="space-y-2 text-sm">
@@ -1000,7 +928,6 @@
         });
 
         document.addEventListener('DOMContentLoaded', function() {
-            // Responsive Side-Drawer Menu Toggle Handler
             const mobileBtn = document.getElementById('mobileMenuBtn');
             const mobileMenuClose = document.getElementById('mobileMenuClose');
             const mobileMenu = document.getElementById('mobileMenu');
@@ -1014,21 +941,11 @@
                 }
             }
 
-            if (mobileBtn) {
-                mobileBtn.addEventListener('click', toggleMenu);
-            }
-            if (mobileMenuClose) {
-                mobileMenuClose.addEventListener('click', toggleMenu);
-            }
-            if (menuBackdrop) {
-                menuBackdrop.addEventListener('click', toggleMenu);
-            }
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', toggleMenu);
-            });
+            if (mobileBtn) mobileBtn.addEventListener('click', toggleMenu);
+            if (mobileMenuClose) mobileMenuClose.addEventListener('click', toggleMenu);
+            if (menuBackdrop) menuBackdrop.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
 
-
-            // Partner Sliders
             const partnerSliders = [
                 { id: 'partner1-slider', captionId: 'partner1-caption' },
                 { id: 'partner2-slider', captionId: 'partner2-caption' },
@@ -1051,20 +968,18 @@
                     currentIndex = (currentIndex + 1) % slides.length;
                     slides[currentIndex].classList.remove('opacity-0');
                     slides[currentIndex].classList.add('opacity-100');
-                    const newCaption = slides[currentIndex].getAttribute('data-caption');
-                    captionEl.textContent = newCaption;
+                    captionEl.textContent = slides[currentIndex].getAttribute('data-caption');
                 }, 3800 + (index * 400));
             });
 
-            // Contact Form API submission
             const contactForm = document.getElementById('contactForm');
             const submitBtn = document.getElementById('submitBtn');
 
             if (contactForm) {
                 contactForm.addEventListener('submit', async function(e) {
                     e.preventDefault();
-                    submitBtn.textContent = "Transmitting...";
                     submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Transmitting...</span>';
 
                     const formData = {
                         fullName: document.getElementById('fullName').value.trim(),
@@ -1081,7 +996,7 @@
                             body: JSON.stringify(formData)
                         });
 
-                        const result = await response.json();
+                        const result = await response.json().catch(() => ({}));
 
                         if (response.ok) {
                             showModal('Dispatch Confirmed', result.message || 'Your secure message has been transmitted.', true);
